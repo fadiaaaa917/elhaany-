@@ -1,4 +1,4 @@
-// ELHAANY - plain JavaScript (no React)
+
 
 // ---------- 1. PAGE NAVIGATION ----------
 const pages = document.querySelectorAll(".page");
