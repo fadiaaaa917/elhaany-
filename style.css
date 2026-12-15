@@ -1,0 +1,89 @@
+/* ELHAANY - beginner-friendly CSS */
+:root { --orange:#f15a24; --dark:#20242b; --muted:#6d7480; --cream:#fff8f3; --line:#ece7e2; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial, sans-serif; color:var(--dark); background:#fbfaf8; line-height:1.5; }
+button, input, select { font:inherit; }
+button { cursor:pointer; }
+.site-header { background:white; border-bottom:1px solid var(--line); padding:14px 5%; display:flex; align-items:center; justify-content:space-between; gap:20px; position:sticky; top:0; z-index:1000; }
+.brand { color:var(--dark); font-size:23px; font-weight:900; text-decoration:none; letter-spacing:1px; }
+.brand span { color:var(--orange); font-size:15px; }
+nav { display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end; }
+.nav-link { border:0; background:transparent; padding:9px 11px; border-radius:20px; color:#555; }
+.nav-link:hover, .nav-link.active { background:var(--cream); color:var(--orange); }
+.menu-button { display:none; border:0; background:var(--cream); padding:8px 12px; border-radius:8px; font-size:20px; }
+main { max-width:1160px; margin:0 auto; padding:38px 24px 70px; min-height:75vh; }
+.page { display:none; }
+.page.active-page { display:block; }
+.hero { background:linear-gradient(120deg,#fff0e7,#fffaf6); padding:65px 7%; border-radius:24px; margin-bottom:45px; }
+.eyebrow { color:var(--orange); font-size:12px; font-weight:bold; letter-spacing:2px; margin:0 0 8px; }
+h1 { font-size:clamp(30px,5vw,48px); line-height:1.12; margin:8px 0 14px; }
+.hero h1 span { color:var(--orange); }
+h2 { font-size:23px; margin:0 0 12px; }
+h3 { margin:24px 0 8px; }
+.intro { color:var(--muted); margin-bottom:28px; }
+.primary-button, .secondary-button { border:0; border-radius:10px; padding:12px 18px; font-weight:bold; }
+.primary-button { background:var(--orange); color:white; }
+.primary-button:hover { background:#d94b19; }
+.secondary-button { background:#fff0e7; color:#bd4318; }
+.full-button { width:100%; margin-top:18px; }
+.section-heading { margin-bottom:18px; }
+.service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.service-card { text-align:left; background:white; border:1px solid var(--line); padding:22px; border-radius:16px; display:flex; flex-direction:column; gap:7px; color:var(--dark); }
+.service-card:hover { border-color:var(--orange); transform:translateY(-2px); }
+.service-card span { font-size:28px; }
+.service-card small, .muted { color:var(--muted); }
+.home-bottom { display:flex; justify-content:space-between; align-items:center; gap:20px; background:white; border:1px solid var(--line); border-radius:16px; padding:22px; margin-top:28px; }
+.home-bottom h2 { margin:0; }
+.panel { background:white; border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:18px; }
+.narrow-panel { max-width:620px; }
+.two-column { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+label { display:block; font-weight:bold; font-size:14px; margin:16px 0 6px; }
+input, select { width:100%; padding:12px; border:1px solid #dcd8d4; border-radius:9px; background:white; }
+input:focus, select:focus { outline:2px solid #ffd0ba; border-color:var(--orange); }
+.price-box { background:var(--cream); border-radius:12px; padding:16px; margin-top:20px; display:flex; flex-direction:column; }
+.price-box strong { font-size:28px; color:var(--orange); }
+.price-box small { color:var(--muted); }
+.message { min-height:22px; color:#167346; font-weight:bold; }
+.notice { background:#fff8e8; color:#775c20; padding:13px; border-radius:10px; font-size:13px; margin-top:18px; }
+.emergency-card { display:flex; gap:15px; background:#fff5f0; padding:18px; border-radius:12px; }
+.emergency-card span { font-size:30px; }
+.emergency-card p { color:var(--muted); margin-bottom:0; }
+.map-controls { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; align-items:center; }
+.map { height:390px; border-radius:16px; border:1px solid var(--line); margin:18px 0; z-index:1; }
+.result-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.result-card { background:white; border:1px solid var(--line); padding:15px; border-radius:12px; }
+.result-card p { color:var(--muted); margin:4px 0; font-size:14px; }
+.status-line { display:flex; align-items:center; gap:9px; margin:20px 0; }
+.status-dot { width:10px; height:10px; border-radius:50%; background:#1caa68; }
+.chat-box { height:220px; overflow:auto; background:#faf8f6; border-radius:12px; padding:12px; }
+.chat { padding:9px 12px; border-radius:12px; max-width:85%; margin:7px 0; }
+.received { background:#eee; }
+.sent { background:#ffe5d8; margin-left:auto; }
+.chat-controls { display:flex; gap:8px; margin-top:10px; }
+.quick-replies { display:flex; gap:7px; margin-top:10px; flex-wrap:wrap; }
+.chip { border:1px solid var(--line); background:white; border-radius:18px; padding:6px 10px; }
+.panel-title { display:flex; justify-content:space-between; align-items:center; }
+.badge { background:var(--cream); color:var(--orange); padding:5px 10px; border-radius:20px; font-size:12px; }
+.vehicle-card, .history-card { padding:13px; border:1px solid var(--line); border-radius:11px; margin:10px 0; }
+.vehicle-card p, .history-card p { margin:3px 0; color:var(--muted); }
+.hidden { display:none; }
+footer { background:var(--dark); color:white; padding:28px 5%; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+footer span, footer small { color:#c8c8c8; }
+footer small { margin-left:auto; }
+@media (max-width:850px) {
+  .site-header { flex-wrap:wrap; }
+  .menu-button { display:block; }
+  nav { display:none; width:100%; flex-direction:column; align-items:stretch; }
+  nav.open { display:flex; }
+  .nav-link { text-align:left; }
+  .service-grid { grid-template-columns:repeat(2,1fr); }
+  .two-column { grid-template-columns:1fr; }
+  .map-controls { grid-template-columns:1fr; }
+}
+@media (max-width:520px) {
+  main { padding:24px 15px 50px; }
+  .hero { padding:40px 24px; }
+  .service-grid, .result-grid { grid-template-columns:1fr; }
+  .home-bottom { align-items:flex-start; flex-direction:column; }
+  footer small { margin-left:0; }
+}

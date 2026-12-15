@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELHAANY | Roadside Help & Car Care</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Leaflet is used to display OpenStreetMap maps. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" data-page="home">ELHAANY <span>الحقني</span></a>
+    <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+    <nav id="mainNav">
+      <button data-page="home" class="nav-link active">Home</button>
+      <button data-page="sos" class="nav-link">SOS & Tow</button>
+      <button data-page="repair" class="nav-link">Roadside Repair</button>
+      <button data-page="nearby" class="nav-link">Nearby</button>
+      <button data-page="tracking" class="nav-link">Tracking & Chat</button>
+      <button data-page="wash" class="nav-link">Car Wash</button>
+      <button data-page="maintenance" class="nav-link">Maintenance</button>
+      <button data-page="garage" class="nav-link">My Garage</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active-page">
+      <div class="hero">
+        <p class="eyebrow">ROADSIDE HELP · CAR CARE</p>
+        <h1>Whatever happens on the road,<br><span>we've got you covered.</span></h1>
+        <p>Roadside assistance and everyday car care, all in one place.</p>
+        <button class="primary-button" data-page="sos">Get emergency help</button>
+      </div>
+      <div class="section-heading">
+        <div><p class="eyebrow">OUR SERVICES</p><h2>What do you need today?</h2></div>
+      </div>
+      <div class="service-grid">
+        <button class="service-card" data-page="sos"><span>🚨</span><b>Emergency SOS & Tow</b><small>Request towing assistance</small></button>
+        <button class="service-card" data-page="repair"><span>🛠️</span><b>Roadside Repair</b><small>Tire, battery and fuel</small></button>
+        <button class="service-card" data-page="nearby"><span>📍</span><b>Nearby Workshops</b><small>Find nearby services</small></button>
+        <button class="service-card" data-page="tracking"><span>🚗</span><b>Tracking & Chat</b><small>Demo technician updates</small></button>
+        <button class="service-card" data-page="wash"><span>🧽</span><b>Mobile Car Wash</b><small>Book a wash at your location</small></button>
+        <button class="service-card" data-page="maintenance"><span>🔧</span><b>Maintenance</b><small>Book a basic checkup</small></button>
+      </div>
+      <div class="home-bottom">
+        <div><p class="eyebrow">YOUR VEHICLE</p><h2 id="homeVehicle">2025 SEAT Ibiza</h2><p id="homePlate">Plate: 4589</p></div>
+        <button class="secondary-button" data-page="garage">Open My Garage</button>
+      </div>
+    </section>
+
+    <section id="sos" class="page">
+      <p class="eyebrow">FEATURE 1 · MARIAM AMR</p><h1>Emergency SOS & Tow Truck</h1>
+      <p class="intro">Share your location, choose a destination and view an estimated fare before confirming.</p>
+      <div class="two-column">
+        <div class="panel">
+          <h2>Your location</h2>
+          <p id="sosLocation" class="muted">Location has not been detected yet.</p>
+          <button class="secondary-button" id="getSosLocation">Use my current location</button>
+          <label for="towDestination">Drop-off destination</label>
+          <select id="towDestination">
+            <option value="SEAT Service Center">SEAT Service Center</option>
+            <option value="Home Garage">Home Garage</option>
+            <option value="Nearby workshop">Nearby workshop</option>
+          </select>
+          <label for="towDistance">Estimated distance (km)</label>
+          <input type="number" id="towDistance" min="1" max="100" value="11">
+          <div class="price-box"><span>Estimated fare</span><strong id="towFare">428 EGP</strong><small>98 EGP base fee + 30 EGP per km</small></div>
+          <button class="primary-button full-button" id="confirmTow">Confirm demo tow request</button>
+          <p id="towMessage" class="message" aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <h2>Emergency information</h2>
+          <div class="emergency-card"><span>🚨</span><div><b>One-tap SOS</b><p>In a real deployment, this request would be sent to an available tow provider.</p></div></div>
+          <div class="notice">This student demo calculates an estimated fare. It does not contact a real tow-truck company.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="repair" class="page">
+      <p class="eyebrow">FEATURE 2 · ALIA SHERIF</p><h1>Mobile Roadside Repair</h1>
+      <p class="intro">Choose the problem and calculate your estimated service cost.</p>
+      <div class="panel narrow-panel">
+        <label for="repairType">What do you need?</label>
+        <select id="repairType">
+          <option value="tire">Flat tire repair — 210 EGP</option>
+          <option value="battery">Battery jump-start — 180 EGP</option>
+          <option value="fuel">Emergency fuel delivery</option>
+        </select>
+        <div id="fuelFields" class="hidden">
+          <label for="fuelLiters">Fuel quantity (5–30 litres)</label>
+          <input type="number" id="fuelLiters" min="5" max="30" placeholder="Enter litres">
+          <p class="muted">Fuel price in this demo: 17 EGP per litre + 60 EGP delivery.</p>
+        </div>
+        <button class="primary-button full-button" id="calculateRepair">Calculate service price</button>
+        <div class="price-box"><span>Estimated total</span><strong id="repairTotal">—</strong></div>
+        <p id="repairMessage" class="message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="nearby" class="page">
+      <p class="eyebrow">FEATURE 3 · KENZY HAYTHAM</p><h1>Nearby Workshops & Services</h1>
+      <p class="intro">Use your location to search OpenStreetMap for nearby workshops, garages and fuel stations.</p>
+      <div class="map-controls panel">
+        <button class="primary-button" id="findNearby">Find services near me</button>
+        <input type="search" id="nearbySearch" placeholder="Search results, e.g. tire">
+        <select id="nearbyCategory">
+          <option value="all">All services</option><option value="workshop">Workshops / garages</option><option value="fuel">Fuel stations</option><option value="tyres">Tire services</option>
+        </select>
+      </div>
+      <div id="nearbyMap" class="map"></div>
+      <p id="nearbyStatus" class="muted">Press “Find services near me” to load live map results.</p>
+      <div id="nearbyResults" class="result-grid"></div>
+      <p class="notice">Live results depend on OpenStreetMap community data and may not include ratings, opening hours or every local business.</p>
+    </section>
+
+    <section id="tracking" class="page">
+      <p class="eyebrow">FEATURE 4 · LILLY SHERIF</p><h1>Technician Tracking & Chat</h1>
+      <p class="intro">A front-end demonstration of an assigned technician, arrival status and chat interface.</p>
+      <div class="two-column">
+        <div class="panel">
+          <h2>Service status</h2><div class="status-line"><span class="status-dot"></span><b id="trackingStatus">Technician assigned (demo)</b></div>
+          <p>Technician: Ahmed · Roadside Support</p><p>Estimated arrival: <b id="eta">12 minutes</b></p>
+          <button class="secondary-button" id="updateTracking">Update demo status</button>
+          <div class="notice">This is simulated tracking. Real-time technician GPS requires a provider app and backend.</div>
+        </div>
+        <div class="panel">
+          <h2>Chat with technician</h2>
+          <div id="chatMessages" class="chat-box"><p class="chat received">Hello! I am on my way.</p></div>
+          <div class="chat-controls"><input id="chatInput" type="text" placeholder="Write a message"><button class="primary-button" id="sendChat">Send</button></div>
+          <div class="quick-replies"><button class="chip">Where are you?</button><button class="chip">I am waiting.</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wash" class="page">
+      <p class="eyebrow">FEATURE 5 · HABIBA MOHAMED</p><h1>Mobile Car Wash</h1>
+      <p class="intro">Choose a wash package and apply the ELHAANY20 promo code for 20% off.</p>
+      <div class="panel narrow-panel">
+        <label for="washPackage">Wash package</label>
+        <select id="washPackage"><option value="180">Exterior Foam Wash — 180 EGP</option><option value="250">Full Interior & Exterior — 250 EGP</option><option value="120">Quick Exterior Wash — 120 EGP</option></select>
+        <label for="washPromo">Promo code</label><input id="washPromo" type="text" placeholder="Try ELHAANY20">
+        <label for="washDate">Booking date</label><input id="washDate" type="date">
+        <label for="washTime">Booking time</label><input id="washTime" type="time">
+        <div class="price-box"><span>Final price</span><strong id="washPrice">180 EGP</strong></div>
+        <button class="primary-button full-button" id="bookWash">Book wash (demo)</button>
+        <p id="washMessage" class="message"></p>
+      </div>
+    </section>
+
+    <section id="maintenance" class="page">
+      <p class="eyebrow">FEATURE 5 · JOUDY HAMDY</p><h1>Car Maintenance</h1>
+      <p class="intro">Book a basic vehicle checkup at your parked location.</p>
+      <div class="panel narrow-panel">
+        <label for="maintenanceService">Choose a service</label>
+        <select id="maintenanceService"><option>Basic vehicle checkup — 250 EGP</option><option>Oil and fluid check — 180 EGP</option><option>Battery health check — 150 EGP</option><option>Tire pressure check — 100 EGP</option></select>
+        <label for="maintenanceDate">Choose a date</label><input type="date" id="maintenanceDate">
+        <label for="maintenanceTime">Choose a time</label><input type="time" id="maintenanceTime">
+        <button class="primary-button full-button" id="bookMaintenance">Confirm maintenance booking</button>
+        <p id="maintenanceMessage" class="message"></p>
+      </div>
+    </section>
+
+    <section id="garage" class="page">
+      <p class="eyebrow">FEATURE 6 · YOUSSEF ELGARHY & FADIA HAGAG</p><h1>My Garage</h1>
+      <p class="intro">Save your vehicles and keep a simple record of previous services.</p>
+      <div class="two-column">
+        <div class="panel">
+          <div class="panel-title"><h2>Saved vehicles</h2><span id="carCount" class="badge">1 vehicle</span></div>
+          <div id="vehicleList"></div>
+          <h3>Add a vehicle</h3>
+          <form id="vehicleForm">
+            <label for="carMake">Make</label><input id="carMake" required placeholder="e.g. SEAT">
+            <label for="carModel">Model</label><input id="carModel" required placeholder="e.g. Ibiza">
+            <label for="carYear">Manufacturing year</label><input id="carYear" type="number" min="1990" max="2026" required placeholder="2025">
+            <label for="carPlate">License plate</label><input id="carPlate" required placeholder="4589">
+            <button class="primary-button full-button" type="submit">Save vehicle</button>
+          </form>
+          <p id="garageMessage" class="message"></p>
+        </div>
+        <div class="panel">
+          <h2>Service history</h2>
+          <div id="serviceHistory"></div>
+          <button class="secondary-button" id="addDemoService">Add a demo service record</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><b>ELHAANY</b><span>Roadside help and car care, made simpler.</span><small>Student project demonstration · Sample prices and demo requests</small></footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
